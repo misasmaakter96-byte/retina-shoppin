@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retina Shopping | Online Store</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  color: #171717;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg,#171717,#444);
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: white;
+  color: #111;
+  padding: 13px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  padding: 45px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 29px;
+  margin-bottom: 30px;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 30px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px #00000010;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+.product img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.product h3 {
+  margin: 15px 5px 8px;
+}
+
+.price {
+  font-weight: bold;
+  color: #b18a40;
+  margin-bottom: 15px;
+}
+
+.product button {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.cart {
+  background: white;
+  padding: 25px;
+  margin-top: 35px;
+  border-radius: 10px;
+}
+
+.cart button {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  margin-top: 15px;
+  border-radius: 5px;
+}
+
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {font-size: 30px;}
+  header {justify-content: center;}
+  nav a {margin: 5px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RETINA SHOPPING</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#cart">Cart (<span id="count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Upgrade Your Style</h1>
+  <p>Discover Your Favourite Products at Retina Shopping.</p>
+  <a href="#shop" class="btn">SHOP NOW</a>
+</section>
+
+<section class="container" id="shop">
+  <h2 class="section-title">Our Products</h2>
+
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Search products..."
+    oninput="showProducts()"
+  >
+
+  <div class="products" id="products"></div>
+
+  <div class="cart" id="cart">
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total">Total: ৳0</h3>
+    <button onclick="checkout()">Order on WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <h3>RETINA SHOPPING</h3>
+  <p>Style • Quality • Trust</p>
+  <p>© 2026 Retina Shopping. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = [
+  {
+    name: "Premium Black Hoodie",
+    price: 850,
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+  },
+  {
+    name: "Classic T-Shirt",
+    price: 450,
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+  },
+  {
+    name: "Casual Fashion",
+    price: 650,
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
+  }
+];
+
+let cart = [];
+
+function showProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.getElementById("products").innerHTML =
+    products.map((p, i) => {
+      if (!p.name.toLowerCase().includes(query)) return "";
+
+      return `
+        <div class="product">
+          <img src="${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="price">৳${p.price}</div>
+          <button onclick="addToCart(${i})">
+            Add to Cart
+          </button>
+        </div>
+      `;
+    }).join("");
+}
+
+function addToCart(index) {
+  cart.push(products[index]);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("count").innerText = cart.length;
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length
+      ? cart.map((p, i) =>
+          `<p>${p.name} - ৳${p.price}
+          <button onclick="removeItem(${i})">Remove</button></p>`
+        ).join("")
+      : "Your cart is empty.";
+
+  const total = cart.reduce((sum, p) => sum + p.price, 0);
+
+  document.getElementById("total").innerText =
+    "Total: ৳" + total;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  // নিজের WhatsApp নম্বর বসাবে:
+  const phone = "8801XXXXXXXXX";
+
+  const items = cart.map(p =>
+    p.name + " - ৳" + p.price
+  ).join("\n");
+
+  const total = cart.reduce((sum, p) => sum + p.price, 0);
+
+  const message =
+    "Hello Retina Shopping!\n\nMy Order:\n" +
+    items + "\n\nTotal: ৳" + total;
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
